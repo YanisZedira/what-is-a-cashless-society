@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What is a Cashless Society? — Cours + Flashcards</title>
+<meta name="description" content="Fiche de révision complète (Economy & Society) + Flashcards interactives." />
+<style>
+  :root{
+    --bg:#0b1020;
+    --surface:#0f172a;
+    --panel:#111b33;
+    --text:#e6eaf2;
+    --muted:#a3adc2;
+    --link:#7aa2ff;
+    --accent:#38bdf8;
+    --accent-2:#2dd4bf;
+    --warn:#fbbf24;
+    --ok:#34d399;
+    --danger:#fb7185;
+    --chip:#17233e;
+    --border:#1d2a44;
+    --shadow: 0 10px 28px rgba(0,0,0,.35);
+    --radius:16px; --r-sm:12px;
+  }
+  [data-theme="light"]{
+    --bg:#f7fafc;
+    --surface:#ffffff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --link:#2563eb;
+    --accent:#0ea5e9;
+    --accent-2:#14b8a6;
+    --warn:#f59e0b;
+    --ok:#22c55e;
+    --danger:#f43f5e;
+    --chip:#e2e8f0;
+    --border:#e5e7eb;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0; background:var(--bg); color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;}
+  a{color:var(--link); text-decoration:none}
+  .container{max-width:1180px; margin:28px auto 100px; padding:0 18px}
+
+  header.hero{
+    background:linear-gradient(140deg, rgba(45,212,191,.15), rgba(56,189,248,.1));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+  }
+
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: linear-gradient(90deg, rgba(251, 113, 133, 0.14), transparent);
+  }
+
+  .hero h1{margin:0 0 6px; font-size: clamp(22px, 4vw, 34px)}
+  .hero .sub{margin:0; color:var(--muted)}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .btn{
+    appearance:none; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
+    font-weight:700; box-shadow:var(--shadow); transition:.18s transform, .18s box-shadow, .18s background;
+    user-select:none;
+  }
+  .btn:hover{transform: translateY(-1px)}
+  .btn:active{transform: translateY(0)}
+  .btn.primary{background:var(--link); color:#fff; border-color:transparent}
+  .btn.success{background:var(--ok); color:#00140a; border-color:transparent}
+  .btn.warn{background:var(--warn); color:#1b1200; border-color:transparent}
+  .btn.danger-btn{background:var(--danger); color:#fff; border-color:transparent}
+  .btn.ghost{background:transparent}
+
+  .grid{display:grid; grid-template-columns: 1fr; gap:22px; margin-top:22px}
+  @media (min-width: 1000px){ .grid{ grid-template-columns: 440px 1fr } }
+
+  .fc-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; position:sticky; top:14px; align-self:start;
+  }
+  .fc-header{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;}
+  .fc-title{margin:0; font-size:20px}
+  .meta{color:var(--muted); font-size:13px; margin-bottom:8px;}
+  .progress{
+    height:10px; border-radius:999px; background:rgba(122,162,255,.18); overflow:hidden; border:1px solid var(--border)
+  }
+  .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:.25s width}
+  .score{display:flex; gap:8px; align-items:center; margin:10px 0 6px; flex-wrap:wrap;}
+  .score .pill{background:var(--chip); color:var(--muted); border:1px solid var(--border);
+    border-radius:999px; padding:6px 12px; font-weight:700; font-size:12px}
+  .score .pill.good{background:rgba(52,211,153,.2); color:var(--ok); border-color:var(--ok)}
+  .score .pill.bad{background:rgba(251,113,133,.2); color:var(--danger); border-color:var(--danger)}
+  .fc-controls{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+  
+  /* ===== FLASHCARD STYLES ===== */
+  .fc-cardwrap{
+    margin-top:12px;
+    min-height: 260px;
+  }
+  
+  .flashcard{
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    cursor: pointer;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: linear-gradient(135deg, rgba(45,212,191,.08), rgba(56,189,248,.08));
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  
+  .fc-face{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  
+  .fc-front{
+    background: linear-gradient(135deg, rgba(45,212,191,.1), rgba(56,189,248,.05));
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .fc-back{
+    background: linear-gradient(135deg, rgba(122,162,255,.1), rgba(45,212,191,.05));
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  .flashcard.flipped .fc-front{
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  .flashcard.flipped .fc-back{
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .fc-label{
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent-2);
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    background: rgba(45,212,191,.15);
+    border-radius: 20px;
+  }
+  
+  .fc-back .fc-label{
+    color: var(--accent);
+    background: rgba(56,189,248,.15);
+  }
+  
+  .fc-q{
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text);
+    max-width: 100%;
+  }
+  
+  .fc-a{
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    white-space: pre-line;
+    max-width: 100%;
+    overflow-y: auto;
+    max-height: 180px;
+  }
+  
+  .fc-hint{
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 16px;
+    padding: 6px 12px;
+    background: rgba(163,173,194,.1);
+    border-radius: 8px;
+  }
+
+  /* Boutons J'ai su / Je n'ai pas su */
+  .fc-result-btns{
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+  .fc-result-btns .btn{
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+  
+  .btn.icon{display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:14px;}
+  .caps{font-variant: all-small-caps; letter-spacing:.4px}
+  .key{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--chip);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow); position:relative;
+  }
+  .card h2{margin-top:0; font-size: clamp(20px, 3vw, 28px)}
+  .card h3{color:var(--accent); margin-top: 1.5rem}
+  .copybar{position:absolute; top:12px; right:12px; display:flex; gap:8px}
+  .callout{border-left:6px solid var(--accent); background:linear-gradient(90deg, rgba(56,189,248,.14), transparent);
+    padding:12px 14px; border-radius: var(--r-sm); margin:12px 0}
+  .callout.ex{border-left-color:var(--accent-2); background:linear-gradient(90deg, rgba(45,212,191,.14), transparent)}
+  .callout.points{border-left-color:#a78bfa; background:linear-gradient(90deg, rgba(167,139,250,.14), transparent)}
+  .callout.warn-box{border-left-color:var(--warn); background:linear-gradient(90deg, rgba(251,191,36,.14), transparent)}
+  mark{background:linear-gradient(180deg, rgba(250,204,21,.36), rgba(250,204,21,.18)); border-radius:4px; padding:0 .2em}
+  ul{margin-top:6px}
+  .toc{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .toc a{padding:8px 10px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--link); font-weight:700; font-size:14px;}
+  .muted{color:var(--muted)}
+
+  @media print{
+    .fc-panel, .toolbar, .copybar, .toc{display:none !important}
+    .grid{grid-template-columns: 1fr}
+    body{background:#fff; color:#000}
+    .card{break-inside: avoid; border-color:#ddd; box-shadow:none}
+  }
+</style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <header class="hero">
+    <h1>💳 WHAT IS A CASHLESS SOCIETY?</h1>
+    <p class="sub">🧩 THEME: ECONOMY & SOCIETY | Level B2-C1 — Fiche complète + Flashcards</p>
+    <div class="toolbar">
+      <button class="btn" id="toggleTheme">🌗 Mode clair/sombre</button>
+      <button class="btn warn" id="btnPrint">🖨️ Imprimer / PDF</button>
+      <button class="btn ghost" id="btnScrollFC">🃏 Aller aux flashcards</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    <!-- ============ FLASHCARDS ============ -->
+    <aside class="fc-panel" id="flashcards">
+      <div class="fc-header">
+        <h2 class="fc-title">Flashcards <span class="caps" style="color:var(--muted)">Cashless</span></h2>
+      </div>
+      <p class="meta">Raccourcis : <span class="key">Espace</span> retourner · <span class="key">←</span> <span class="key">→</span> naviguer · <span class="key">G</span> su · <span class="key">B</span> pas su</p>
+
+      <div class="score">
+        <span class="pill">Carte <b id="fcIndex">1</b> / <b id="fcTotal">-</b></span>
+        <span class="pill good">✅ <b id="fcGood">0</b></span>
+        <span class="pill bad">❌ <b id="fcBad">0</b></span>
+      </div>
+      <div class="progress"><i id="fcBar"></i></div>
+
+      <div class="fc-controls">
+        <button class="btn icon" id="btnPrev">⬅️ Préc.</button>
+        <button class="btn icon primary" id="btnFlip">🔄 Retourner</button>
+        <button class="btn icon" id="btnNext">Suiv. ➡️</button>
+      </div>
+      <div class="fc-controls">
+        <button class="btn icon" id="btnShuffle">🎲 Mélanger</button>
+        <button class="btn icon" id="btnReset">🔁 Reset</button>
+        <button class="btn icon" id="btnSpeak">🔊 Écouter</button>
+      </div>
+
+      <div class="fc-cardwrap">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-face fc-front">
+            <div class="fc-label">❓ Question</div>
+            <div class="fc-q" id="fcQuestion">Chargement...</div>
+            <div class="fc-hint">Cliquez ou <span class="key">Espace</span> pour voir la réponse</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-label">✅ Réponse</div>
+            <div class="fc-a" id="fcAnswer">Chargement...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boutons J'ai su / Je n'ai pas su -->
+      <div class="fc-result-btns">
+        <button class="btn icon success" id="btnKnew">✅ J'ai su</button>
+        <button class="btn icon danger-btn" id="btnDidntKnow">❌ Je n'ai pas su</button>
+      </div>
+    </aside>
+
+    <!-- ============ FICHE DE COURS ============ -->
+    <main>
+      <div class="card">
+        <h2>📚 Sommaire</h2>
+        <div class="toc">
+          <a href="#move1">1. The Phenomenon</a>
+          <a href="#move2">2. Motivations</a>
+          <a href="#move3">3. Problems & Risks</a>
+          <a href="#move4">4. Solutions</a>
+          <a href="#move5">5. Future Outlook</a>
+          <a href="#vocabulary">Vocabulary</a>
+          <a href="#model">Model Paragraph</a>
+        </div>
+      </div>
+
+      <!-- MOVE 1 -->
+      <section class="card" id="move1">
+        <div class="copybar"><button class="btn ghost" data-copy="#move1">📋 Copier</button></div>
+        <h2>1️⃣ MOVE 1 — Introducing the Phenomenon</h2>
+        
+        <h3>What is a Cashless Society?</h3>
+        <div class="callout">
+          <p><strong>English:</strong> A <em>cashless society</em> is a system in which physical money — coins and banknotes — is no longer used for everyday transactions. Instead, all payments are carried out electronically through:</p>
+          <ul>
+            <li>Credit/debit cards</li>
+            <li>Online banking</li>
+            <li>Digital wallets (Apple Pay, Google Pay)</li>
+            <li>Mobile apps</li>
+            <li>QR codes</li>
+          </ul>
+          <p>In this future scenario, <strong>cash becomes a relic of the past</strong>, only found in museums. People pay <strong>instantly</strong>, digitally, leaving no physical trace — only electronic records.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>🇫🇷 Français:</strong> Une <em>société sans espèces</em> est un système où l'argent physique — pièces et billets — ne sert plus dans la vie quotidienne. Tous les paiements deviennent numériques : cartes bancaires, virements, portefeuilles numériques, applications mobiles, QR codes.</p>
+          <p>L'argent liquide devient <strong>un vestige du passé</strong>. Les transactions sont <strong>instantanées</strong>, <strong>électroniques</strong>, et entièrement <strong>enregistrées</strong>.</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Key questions:</strong></p>
+          <ul>
+            <li>Why is this transition happening so quickly?</li>
+            <li>What are the risks associated with eliminating cash?</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- MOVE 2 -->
+      <section class="card" id="move2">
+        <div class="copybar"><button class="btn ghost" data-copy="#move2">📋 Copier</button></div>
+        <h2>2️⃣ MOVE 2 — Motivations and Drivers</h2>
+        
+        <h3>Why Move Away from Cash?</h3>
+
+        <h3>1. Practical Inefficiency of Cash</h3>
+        <div class="callout">
+          <p><strong>English:</strong> Cash is expensive and inconvenient:</p>
+          <ul>
+            <li>Coins must be minted</li>
+            <li>Bills must be printed</li>
+            <li>Transported in armored trucks</li>
+            <li>Stored in secure vaults</li>
+            <li>Sorted manually by cashiers</li>
+          </ul>
+          <p>This entire process costs countries about <strong>0.5% of their GDP</strong> every year.</p>
+          <p class="muted">🇫🇷 Cela coûte <strong>0,5 % du PIB</strong> chaque année.</p>
+        </div>
+
+        <h3>2. Digital Convenience</h3>
+        <div class="callout ex">
+          <p><strong>English:</strong> Younger generations prefer payments that are:</p>
+          <ul>
+            <li>Fast</li>
+            <li>Simple</li>
+            <li>Contactless</li>
+            <li>Smartphone-based</li>
+          </ul>
+          <p>Digital transactions are cleaner, quicker, and require less effort.</p>
+          <p class="muted">🇫🇷 Les jeunes veulent des paiements rapides, sans contact, gérables sur smartphone.</p>
+        </div>
+
+        <h3>3. Government Efficiency</h3>
+        <div class="callout">
+          <p><strong>English:</strong> Digital payments automatically record: time, amount, location, identity.</p>
+          <p>This makes it easier to track:</p>
+          <ul>
+            <li>Tax evasion</li>
+            <li>Fraud</li>
+            <li>Illegal activities</li>
+          </ul>
+          <p class="muted">🇫🇷 Les paiements numériques facilitent la lutte contre la fraude et l'évasion fiscale.</p>
+        </div>
+      </section>
+
+      <!-- MOVE 3 -->
+      <section class="card" id="move3">
+        <div class="copybar"><button class="btn ghost" data-copy="#move3">📋 Copier</button></div>
+        <h2>3️⃣ MOVE 3 — Problems and Risks</h2>
+        
+        <h3>A. Privacy and Surveillance 🔍</h3>
+        <div class="callout danger">
+          <p><strong>English:</strong> If cash disappears, <strong>every transaction becomes traceable</strong>. Risks include:</p>
+          <ul>
+            <li>Governments tracking political views through purchases</li>
+            <li>Private companies profiling consumers</li>
+            <li>Authoritarian misuse of financial data</li>
+            <li>Loss of anonymity</li>
+            <li>Constant surveillance</li>
+          </ul>
+          <p>Even in democratic countries, misuse of personal data is possible.</p>
+          <p class="muted">🇫🇷 Sans espèces, chaque paiement devient traçable. Risques : surveillance politique, profilage commercial, disparition de l'anonymat.</p>
+        </div>
+
+        <h3>B. Cybersecurity and Hacking 🔐</h3>
+        <div class="callout">
+          <p><strong>English:</strong> Digital money can be hacked.</p>
+          <p><strong>Example:</strong> In 2019, a hacker stole <strong>106 million personal records</strong> from Capital One.</p>
+          <p>Cyberattacks are dangerous because:</p>
+          <ul>
+            <li>Hackers only need to succeed <strong>once</strong></li>
+            <li>Banks must defend <strong>every second</strong></li>
+            <li>Attacks can come anytime</li>
+            <li>They are hard to insure</li>
+            <li>Consequences affect millions instantly</li>
+          </ul>
+          <p class="muted">🇫🇷 L'argent électronique peut être piraté. En 2019, 106 millions de données volées chez Capital One.</p>
+        </div>
+
+        <h3>C. Social Exclusion 🌍</h3>
+        <div class="callout ex">
+          <p><strong>English:</strong> Going fully cashless risks excluding:</p>
+          <ul>
+            <li>Elderly people</li>
+            <li>People without smartphones</li>
+            <li>Those without bank accounts</li>
+            <li>Rural residents without stable internet</li>
+            <li>Homeless people who rely on coins</li>
+          </ul>
+          <p><strong>Statistics:</strong></p>
+          <ul>
+            <li>Sweden: cash payments dropped <strong>80% in 10 years</strong></li>
+            <li>China: digital payments jumped from <strong>4% to 34%</strong> in 5 years</li>
+          </ul>
+          <p>A too-fast transition creates <strong>inequality</strong>.</p>
+          <p class="muted">🇫🇷 Une transition trop rapide = inégalités sociales. Personnes âgées, sans smartphone, zones rurales, SDF exclus.</p>
+        </div>
+      </section>
+
+      <!-- MOVE 4 -->
+      <section class="card" id="move4">
+        <div class="copybar"><button class="btn ghost" data-copy="#move4">📋 Copier</button></div>
+        <h2>4️⃣ MOVE 4 — Solutions and Alternatives</h2>
+        
+        <h3>How to Respond to These Risks?</h3>
+        <div class="callout points">
+          <p><strong>Governments and central banks must:</strong></p>
+          <table style="width:100%; border-collapse: collapse;">
+            <tbody>
+              <tr><td style="padding:8px"><strong>1.</strong></td><td style="padding:8px">Protect vulnerable groups (elderly, poor, digitally excluded)</td></tr>
+              <tr><td style="padding:8px"><strong>2.</strong></td><td style="padding:8px">Maintain financial stability — prevent uncontrolled digital money creation</td></tr>
+              <tr><td style="padding:8px"><strong>3.</strong></td><td style="padding:8px">Protect privacy through strict regulations on data use</td></tr>
+              <tr><td style="padding:8px"><strong>4.</strong></td><td style="padding:8px">Invest in cybersecurity — stronger protections, encryption</td></tr>
+              <tr><td style="padding:8px"><strong>5.</strong></td><td style="padding:8px">Ensure a <strong>gradual transition</strong> — not sudden elimination of cash</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>🇫🇷 Français:</strong></p>
+          <ul>
+            <li>Protéger les populations vulnérables</li>
+            <li>Préserver la stabilité financière</li>
+            <li>Garantir la vie privée par une régulation stricte</li>
+            <li>Renforcer la cybersécurité</li>
+            <li>Assurer une <strong>transition progressive</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- MOVE 5 -->
+      <section class="card" id="move5">
+        <div class="copybar"><button class="btn ghost" data-copy="#move5">📋 Copier</button></div>
+        <h2>5️⃣ MOVE 5 — Outlook: Looking to the Future</h2>
+        
+        <div class="callout">
+          <p><strong>English:</strong> Cashless societies are coming, but the transition must be carefully managed. A trustworthy digital economy requires:</p>
+          <ul>
+            <li>Protecting privacy</li>
+            <li>Securing financial systems</li>
+            <li>Ensuring accessibility for all</li>
+          </ul>
+          <p>Without these safeguards, a cashless society could create <strong>new forms of inequality and surveillance</strong>.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>🇫🇷 Français:</strong> La société sans espèces arrive, mais la transition doit être maîtrisée. Pour une économie numérique de confiance, il faut :</p>
+          <ul>
+            <li>Protéger la vie privée</li>
+            <li>Sécuriser les systèmes financiers</li>
+            <li>Garantir l'accès à tous</li>
+          </ul>
+          <p>Sans cela, une société sans cash peut créer de nouvelles formes d'inégalités et de surveillance.</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>🎯 Key sentence:</strong> "The move towards cashless societies is already under way — but governments must navigate carefully the many pitfalls of a fully digital economy."</p>
+        </div>
+      </section>
+
+      <!-- VOCABULARY -->
+      <section class="card" id="vocabulary">
+        <div class="copybar"><button class="btn ghost" data-copy="#vocabulary">📋 Copier</button></div>
+        <h2>📖 Thematic Vocabulary</h2>
+        
+        <h3>💳 Payment & Money</h3>
+        <div class="callout points">
+          <table style="width:100%; border-collapse: collapse;">
+            <tbody>
+              <tr><td style="padding:6px">cashless society</td><td style="padding:6px">société sans espèces</td></tr>
+              <tr><td style="padding:6px">digital payment</td><td style="padding:6px">paiement numérique</td></tr>
+              <tr><td style="padding:6px">transaction record</td><td style="padding:6px">trace de transaction</td></tr>
+              <tr><td style="padding:6px">electronic transfer</td><td style="padding:6px">virement électronique</td></tr>
+              <tr><td style="padding:6px">central bank</td><td style="padding:6px">banque centrale</td></tr>
+              <tr><td style="padding:6px">hard cash</td><td style="padding:6px">argent liquide</td></tr>
+              <tr><td style="padding:6px">digital wallet</td><td style="padding:6px">portefeuille numérique</td></tr>
+              <tr><td style="padding:6px">contactless</td><td style="padding:6px">sans contact</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>🔍 Surveillance & Privacy</h3>
+        <div class="callout">
+          <table style="width:100%; border-collapse: collapse;">
+            <tbody>
+              <tr><td style="padding:6px">data harvesting</td><td style="padding:6px">collecte de données</td></tr>
+              <tr><td style="padding:6px">financial trail</td><td style="padding:6px">trace financière</td></tr>
+              <tr><td style="padding:6px">monitoring</td><td style="padding:6px">surveillance</td></tr>
+              <tr><td style="padding:6px">political inference</td><td style="padding:6px">déduction politique</td></tr>
+              <tr><td style="padding:6px">privacy concerns</td><td style="padding:6px">risques pour la vie privée</td></tr>
+              <tr><td style="padding:6px">anonymity</td><td style="padding:6px">anonymat</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>🔐 Cybersecurity</h3>
+        <div class="callout ex">
+          <table style="width:100%; border-collapse: collapse;">
+            <tbody>
+              <tr><td style="padding:6px">cyberattack</td><td style="padding:6px">cyberattaque</td></tr>
+              <tr><td style="padding:6px">hacking</td><td style="padding:6px">piratage</td></tr>
+              <tr><td style="padding:6px">data breach</td><td style="padding:6px">fuite de données</td></tr>
+              <tr><td style="padding:6px">encryption</td><td style="padding:6px">chiffrement</td></tr>
+              <tr><td style="padding:6px">vulnerable systems</td><td style="padding:6px">systèmes vulnérables</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>🌍 Social Inclusion</h3>
+        <div class="callout">
+          <table style="width:100%; border-collapse: collapse;">
+            <tbody>
+              <tr><td style="padding:6px">digital divide</td><td style="padding:6px">fracture numérique</td></tr>
+              <tr><td style="padding:6px">vulnerable groups</td><td style="padding:6px">groupes vulnérables</td></tr>
+              <tr><td style="padding:6px">rural areas</td><td style="padding:6px">zones rurales</td></tr>
+              <tr><td style="padding:6px">accessibility</td><td style="padding:6px">accessibilité</td></tr>
+              <tr><td style="padding:6px">exclusion</td><td style="padding:6px">exclusion</td></tr>
+              <tr><td style="padding:6px">gradual transition</td><td style="padding:6px">transition progressive</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODEL PARAGRAPH -->
+      <section class="card" id="model">
+        <div class="copybar"><button class="btn ghost" data-copy="#model">📋 Copier</button></div>
+        <h2>✍️ Model Paragraph (TS–SS–EX–L)</h2>
+        
+        <div class="callout">
+          <p><strong>🇬🇧 English:</strong></p>
+          <p><strong>TS:</strong> Moving toward a cashless society offers many advantages, but it also heightens privacy risks by generating permanent electronic traces of every transaction.</p>
+          <p><strong>SS:</strong> Without physical cash, governments and private corporations can easily monitor what people buy, where they go, and how they behave financially.</p>
+          <p><strong>EX:</strong> For example, if a democratic country becomes authoritarian, financial data could be used to track political preferences or punish certain groups.</p>
+          <p><strong>L:</strong> Therefore, privacy protection must be central to the cashless transition.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>🇫🇷 Français:</strong></p>
+          <p><strong>TS:</strong> La transition vers une société sans espèces présente des avantages, mais elle augmente aussi les risques pour la vie privée.</p>
+          <p><strong>SS:</strong> Sans argent liquide, les gouvernements et les entreprises peuvent surveiller plus facilement les achats et les comportements.</p>
+          <p><strong>EX:</strong> Si une démocratie bascule vers l'autoritarisme, les données financières pourraient être utilisées pour cibler des opposants.</p>
+          <p><strong>L:</strong> La protection de la vie privée doit donc être au cœur de cette transition.</p>
+        </div>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="card" id="summary">
+        <div class="copybar"><button class="btn ghost" data-copy="#summary">📋 Copier</button></div>
+        <h2>📝 Ultra Short Summary</h2>
+        
+        <div class="callout points">
+          <ul>
+            <li><strong>Cashless society</strong> = 100% electronic payments</li>
+            <li><strong>Motivations:</strong> cost savings, speed, fraud prevention, youth preferences</li>
+            <li><strong>Problems:</strong>
+              <ul>
+                <li>Surveillance + loss of privacy</li>
+                <li>Cyberattacks</li>
+                <li>Social exclusion</li>
+              </ul>
+            </li>
+            <li><strong>Solutions:</strong>
+              <ul>
+                <li>Gradual transition</li>
+                <li>Protect vulnerable groups</li>
+                <li>Invest in cybersecurity</li>
+                <li>Strict data regulation</li>
+              </ul>
+            </li>
+            <li><strong>Future:</strong> Digitalization is inevitable but risky</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>🎯 Key takeaway:</strong> A cashless society is coming — but without careful management, it could create new inequalities and surveillance risks.</p>
+          <p class="muted">🇫🇷 La société sans espèces arrive — mais sans gestion prudente, elle pourrait créer de nouvelles inégalités et risques de surveillance.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  // Theme toggle
+  $('#toggleTheme').addEventListener('click', () => {
+    const body = document.body;
+    body.setAttribute('data-theme', body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  });
+
+  // Print
+  $('#btnPrint').addEventListener('click', () => window.print());
+
+  // Scroll to flashcards
+  $('#btnScrollFC').addEventListener('click', () => {
+    $('#flashcards').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Copy buttons
+  $$('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.innerText.trim());
+        btn.textContent = '✅ Copié !';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      } catch (e) {
+        btn.textContent = '❌ Erreur';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      }
+    });
+  });
+
+  /* =============================
+     FLASHCARDS DATA
+     ============================= */
+  const CARDS = [
+    { q: "What is a cashless society?", a: "A system where physical money (coins & banknotes) is no longer used. All payments are electronic.\n\n🇫🇷 Un système où l'argent physique n'est plus utilisé. Tous les paiements sont électroniques." },
+    { q: "What forms of payment are used in a cashless society?", a: "Credit/debit cards, online banking, digital wallets (Apple Pay, Google Pay), mobile apps, QR codes.\n\n🇫🇷 Cartes, virements, portefeuilles numériques, apps mobiles, QR codes." },
+    { q: "How much does operating cash cost countries?", a: "About 0.5% of their GDP every year.\n\n🇫🇷 Environ 0,5% du PIB chaque année." },
+    { q: "Why is cash expensive to manage?", a: "Coins must be minted, bills printed, transported in armored trucks, stored in vaults, sorted manually.\n\n🇫🇷 Il faut fabriquer, imprimer, transporter, stocker et trier l'argent." },
+    { q: "What do younger generations prefer?", a: "Fast, simple, contactless, smartphone-based payments.\n\n🇫🇷 Des paiements rapides, simples, sans contact, sur smartphone." },
+    { q: "How do digital payments help governments?", a: "They automatically record time, amount, location, identity — making it easier to track tax evasion and fraud.\n\n🇫🇷 Ils enregistrent automatiquement tout, facilitant la lutte contre la fraude." },
+    { q: "What is the main privacy risk of a cashless society?", a: "Every transaction becomes traceable — governments and companies can monitor all purchases.\n\n🇫🇷 Chaque transaction devient traçable — surveillance possible de tous les achats." },
+    { q: "What could happen in a country that becomes undemocratic?", a: "Financial data could be used to track political preferences or punish certain groups.\n\n🇫🇷 Les données financières pourraient être utilisées pour cibler des opposants politiques." },
+    { q: "What is 'data harvesting'?", a: "Collecting personal data from electronic transactions.\n\n🇫🇷 Collecte de données personnelles à partir des transactions électroniques." },
+    { q: "What happened at Capital One in 2019?", a: "A solo hacker stole 106 million people's personal details.\n\n🇫🇷 Un hacker a volé les données personnelles de 106 millions de personnes." },
+    { q: "Why are cyberattacks particularly dangerous?", a: "Hackers only need to succeed once, while banks must defend every second.\n\n🇫🇷 Les hackers n'ont besoin de réussir qu'une fois, les banques doivent se défendre constamment." },
+    { q: "Why are cyberattacks hard to insure against?", a: "They can happen anytime, take many forms, and affect millions instantly.\n\n🇫🇷 Ils peuvent survenir à tout moment et affecter des millions de personnes." },
+    { q: "By how much did Sweden's cash transactions fall?", a: "80% in the past ten years.\n\n🇫🇷 80% en dix ans." },
+    { q: "How did China's digital payments change from 2012 to 2017?", a: "Rose from 4% to 34% of all payments.\n\n🇫🇷 Passés de 4% à 34% de tous les paiements." },
+    { q: "Who might be excluded in a cashless society?", a: "Elderly people, those without smartphones/bank accounts, rural residents, homeless people.\n\n🇫🇷 Personnes âgées, sans smartphone, sans compte bancaire, zones rurales, SDF." },
+    { q: "What is the 'digital divide'?", a: "The gap between those who have access to digital technology and those who don't.\n\n🇫🇷 L'écart entre ceux qui ont accès au numérique et ceux qui n'y ont pas accès." },
+    { q: "Why is a gradual transition important?", a: "A too-fast transition creates inequality and excludes vulnerable groups.\n\n🇫🇷 Une transition trop rapide crée des inégalités et exclut les personnes vulnérables." },
+    { q: "What is a 'financial trail'?", a: "The electronic record left by every digital transaction.\n\n🇫🇷 La trace électronique laissée par chaque transaction numérique." },
+    { q: "What role should central banks play?", a: "Control money creation, prevent private actors from creating uncontrolled digital money.\n\n🇫🇷 Contrôler la création monétaire, empêcher la création incontrôlée de monnaie numérique." },
+    { q: "What 5 things must governments do for a safe transition?", a: "1. Protect vulnerable groups\n2. Maintain financial stability\n3. Protect privacy\n4. Invest in cybersecurity\n5. Ensure gradual transition\n\n🇫🇷 Protéger les vulnérables, stabilité financière, vie privée, cybersécurité, transition progressive." },
+    { q: "What is 'encryption'?", a: "A method of protecting data by converting it into code.\n\n🇫🇷 Chiffrement : méthode de protection des données en les convertissant en code." },
+    { q: "What does 'monitoring' mean?", a: "Continuously observing or tracking someone's activities.\n\n🇫🇷 Surveillance : observer ou suivre continuellement les activités de quelqu'un." },
+    { q: "What are 'vulnerable groups' in this context?", a: "Elderly, poor, digitally excluded, rural residents, homeless.\n\n🇫🇷 Personnes âgées, pauvres, exclus du numérique, zones rurales, SDF." },
+    { q: "Translate: 'société sans espèces'", a: "Cashless society.\n\n🇬🇧 A society where physical money is no longer used." },
+    { q: "Translate: 'paiement numérique'", a: "Digital payment.\n\n🇬🇧 Payment made electronically, not with cash." },
+    { q: "Translate: 'fuite de données'", a: "Data breach.\n\n🇬🇧 When hackers steal personal information from a system." },
+    { q: "Translate: 'fracture numérique'", a: "Digital divide.\n\n🇬🇧 The gap between those with and without access to technology." },
+    { q: "Translate: 'banque centrale'", a: "Central bank.\n\n🇬🇧 Institution that controls a country's money supply." },
+    { q: "What is a 'digital wallet'?", a: "An app that stores payment information (Apple Pay, Google Pay).\n\n🇫🇷 Application qui stocke les informations de paiement." },
+    { q: "What does 'contactless' mean?", a: "Payment without physical contact — just tap the card or phone.\n\n🇫🇷 Sans contact : paiement en tapant la carte ou le téléphone." },
+    { q: "What is 'tax evasion'?", a: "Illegally avoiding paying taxes.\n\n🇫🇷 Évasion fiscale : éviter illégalement de payer des impôts." },
+    { q: "What is 'fraud'?", a: "Criminal deception for financial gain.\n\n🇫🇷 Fraude : tromperie criminelle pour un gain financier." },
+    { q: "What does 'relic' mean in the text?", a: "Something from the past that is no longer used.\n\n🇫🇷 Vestige : quelque chose du passé qui n'est plus utilisé." },
+    { q: "What does 'cumbersome' mean?", a: "Difficult to handle, inconvenient.\n\n🇫🇷 Encombrant, difficile à gérer." },
+    { q: "What does 'infer' mean?", a: "To deduce or conclude from evidence.\n\n🇫🇷 Déduire : tirer une conclusion à partir d'indices." },
+    { q: "What are 'political leanings'?", a: "A person's political opinions or preferences.\n\n🇫🇷 Opinions ou préférences politiques d'une personne." },
+    { q: "What does 'pitfall' mean?", a: "A hidden danger or difficulty.\n\n🇫🇷 Piège, danger caché ou difficulté." },
+    { q: "Complete: 'Cash becomes a ___ of the past.'", a: "'Cash becomes a RELIC of the past.'\n\n🇫🇷 'L'argent devient un VESTIGE du passé.'" },
+    { q: "What is the key question about cashless money?", a: "'What is the value of money if it doesn't physically exist?'\n\n🇫🇷 'Quelle est la valeur de l'argent s'il n'existe pas physiquement ?'" },
+    { q: "What 3 things are essential for a trustworthy digital economy?", a: "Protecting privacy, securing financial systems, ensuring accessibility for all.\n\n🇫🇷 Protéger la vie privée, sécuriser les systèmes, garantir l'accès à tous." },
+    { q: "What is the main conclusion of the text?", a: "Cashless societies are coming, but the transition must be carefully managed to avoid inequality and surveillance.\n\n🇫🇷 Les sociétés sans espèces arrivent, mais la transition doit être gérée avec prudence." },
+    { q: "What does 'GDP' stand for?", a: "Gross Domestic Product — the total value of goods and services produced by a country.\n\n🇫🇷 PIB : Produit Intérieur Brut." },
+    { q: "Why might homeless people struggle in a cashless society?", a: "They don't carry card terminals, so collecting money becomes extremely difficult.\n\n🇫🇷 Ils n'ont pas de terminal de paiement, donc collecter de l'argent devient très difficile." },
+    { q: "What is 'anonymity'?", a: "The state of being unknown or unidentified.\n\n🇫🇷 Anonymat : état d'être inconnu ou non identifié." },
+    { q: "Best essay structure for this topic?", a: "Phenomenon → Motivations → Problems → Solutions → Future outlook.\n\n🇫🇷 Phénomène → Motivations → Problèmes → Solutions → Perspectives." }
+  ];
+
+  let currentIndex = 0;
+  let cardOrder = CARDS.map((_, i) => i);
+  let isFlipped = false;
+  let goodCount = 0;
+  let badCount = 0;
+
+  const flashcard = $('#flashcard');
+  const fcQuestion = $('#fcQuestion');
+  const fcAnswer = $('#fcAnswer');
+  const fcIndex = $('#fcIndex');
+  const fcTotal = $('#fcTotal');
+  const fcBar = $('#fcBar');
+  const fcGood = $('#fcGood');
+  const fcBad = $('#fcBad');
+
+  fcTotal.textContent = CARDS.length;
+
+  function updateCard() {
+    const card = CARDS[cardOrder[currentIndex]];
+    fcQuestion.textContent = card.q;
+    fcAnswer.textContent = card.a;
+    fcIndex.textContent = currentIndex + 1;
+    fcBar.style.width = ((currentIndex + 1) / CARDS.length * 100) + '%';
+    
+    // Reset flip state
+    isFlipped = false;
+    flashcard.classList.remove('flipped');
+  }
+
+  function updateScore() {
+    fcGood.textContent = goodCount;
+    fcBad.textContent = badCount;
+  }
+
+  function flipCard() {
+    isFlipped = !isFlipped;
+    if (isFlipped) {
+      flashcard.classList.add('flipped');
+    } else {
+      flashcard.classList.remove('flipped');
+    }
+  }
+
+  function nextCard() {
+    currentIndex = (currentIndex + 1) % CARDS.length;
+    updateCard();
+  }
+
+  function prevCard() {
+    currentIndex = (currentIndex - 1 + CARDS.length) % CARDS.length;
+    updateCard();
+  }
+
+  function shuffleCards() {
+    for (let i = cardOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+    }
+    currentIndex = 0;
+    updateCard();
+  }
+
+  function resetCards() {
+    cardOrder = CARDS.map((_, i) => i);
+    currentIndex = 0;
+    goodCount = 0;
+    badCount = 0;
+    updateCard();
+    updateScore();
+  }
+
+  function speakText() {
+    const text = isFlipped ? CARDS[cardOrder[currentIndex]].a : CARDS[cardOrder[currentIndex]].q;
+    const englishText = text.split('\n\n')[0];
+    
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(englishText);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  function markKnew() {
+    goodCount++;
+    updateScore();
+    nextCard();
+  }
+
+  function markDidntKnow() {
+    badCount++;
+    updateScore();
+    nextCard();
+  }
+
+  // Event listeners
+  flashcard.addEventListener('click', flipCard);
+  $('#btnFlip').addEventListener('click', flipCard);
+  $('#btnNext').addEventListener('click', nextCard);
+  $('#btnPrev').addEventListener('click', prevCard);
+  $('#btnShuffle').addEventListener('click', shuffleCards);
+  $('#btnReset').addEventListener('click', resetCards);
+  $('#btnSpeak').addEventListener('click', speakText);
+  $('#btnKnew').addEventListener('click', markKnew);
+  $('#btnDidntKnow').addEventListener('click', markDidntKnow);
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    
+    switch(e.code) {
+      case 'Space':
+        e.preventDefault();
+        flipCard();
+        break;
+      case 'ArrowRight':
+        e.preventDefault();
+        nextCard();
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        prevCard();
+        break;
+      case 'KeyG':
+        e.preventDefault();
+        markKnew();
+        break;
+      case 'KeyB':
+        e.preventDefault();
+        markDidntKnow();
+        break;
+    }
+  });
+
+  // Init
+  updateCard();
+  updateScore();
+})();
+</script>
+</body>
+</html>
